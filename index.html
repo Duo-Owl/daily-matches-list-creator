@@ -347,6 +347,13 @@ const leagueContainer = $('#leagueMatches');
 const friendlyContainer = $('#friendlyMatches');
 const updatedEl = document.querySelector('.updated');
 
+const params = new URLSearchParams(window.location.search);
+const urlSlug = params.get('slug')?.trim() || '';
+
+if (urlSlug) {
+    $('#slugInput').value = urlSlug;
+}
+
 const API = 'https://api.chess.com/pub';
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -675,6 +682,10 @@ $('#slugInput').addEventListener('keydown', event => {
 listEl.style.display = 'none';
 leagueContainer.replaceChildren();
 friendlyContainer.replaceChildren();
+
+if (urlSlug) {
+    createList();
+}
 
 </script> 
  

@@ -777,17 +777,34 @@ const copyButton = $('#buttonCopy');
 copyButton.addEventListener('click', async () => {
     const formattedHtml = createFormattedExport();
 
+    // Generate a plain-text fallback from the HTML
+    const temp = document.createElement('div');
+    temp.innerHTML = formattedHtml;
+
+    const plainText = temp.innerText || temp.textContent;
+
     try {
-        await navigator.clipboard.writeText(formattedHtml);
+        const htmlBlob = new Blob([formattedHtml], {
+            type: 'text/html'
+        });
+
+        const textBlob = new Blob([plainText], {
+            type: 'text/plain'
+        });
+
+        const clipboardItem = new ClipboardItem({
+            'text/html': htmlBlob,
+            'text/plain': textBlob
+        });
+
+        await navigator.clipboard.write([clipboardItem]);
 
         copyButton.textContent = 'Copied!';
         copyButton.style.background = 'var(--gradient-green)';
 
     } catch (error) {
         copyButton.textContent = 'Copy failed';
-
         console.error('Clipboard error:', error);
-
     }
 
     setTimeout(() => {

@@ -674,6 +674,7 @@ function exportMatch(match) {
     return `<p><span>${text}</span><br>${linkHtml}</p>`;
 }
 
+
 function createFormattedExport() {
     const date = new Date().toLocaleDateString('en-AU');
 
@@ -685,8 +686,14 @@ function createFormattedExport() {
         ...friendlyContainer.querySelectorAll('p')
     ].map(exportMatch).filter(Boolean);
 
-    const leagueHtml = leagueMatches.join('');
-    const friendlyHtml = friendlyMatches.join('');
+    // Preserve empty-category messages
+    const leagueHtml = leagueMatches.length
+        ? leagueMatches.join('')
+        : `<p>${escapeHtml(leagueContainer.textContent.trim())}</p>`;
+
+    const friendlyHtml = friendlyMatches.length
+        ? friendlyMatches.join('')
+        : `<p>${escapeHtml(friendlyContainer.textContent.trim())}</p>`;
 
     return [
         `<p>Last updated ${date}</p>`,
